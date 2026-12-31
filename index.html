@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tom Hoskins and the Murderbirds</title>
+<meta name="description" content="Melbourne band. Music, gigs and contact.">
+<meta name="theme-color" content="#0c0909">
+<link rel="canonical" href="https://themurderbirds.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://themurderbirds.com/">
+<meta property="og:title" content="Tom Hoskins and the Murderbirds">
+<meta property="og:description" content="Melbourne band. Music, gigs and contact.">
+<meta property="og:image" content="https://themurderbirds.com/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="roboto-serif.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Roboto Serif";src:url("roboto-serif.woff2") format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+:root{--ink:#0c0909;--bone:#ecdfc1;--sun:#c9211a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--bone);font:400 1.125rem/1.55 "Roboto Serif",Georgia,serif;font-stretch:85%;overflow-x:clip}
+.art img{display:block;width:100%;height:auto}
+main{padding:0 1.5rem 3rem;max-width:38rem;margin:0 auto}
+h1{font-weight:800;font-stretch:50%;text-transform:uppercase;line-height:.92;container-type:inline-size;margin-top:.4rem}
+h1 .top{display:flex;justify-content:space-between;align-items:center;font-size:11cqi}
+h1 .and{font-size:.54em;font-weight:600}
+h1 .big{display:block;font-size:14.4cqi;margin-left:-.02em}
+.blurb{margin:1.25rem 0 1.5rem;max-width:34rem}
+.listen{display:inline-block;background:var(--sun);color:#fff;font-weight:700;font-size:1.35rem;line-height:1.2;padding:.8rem 1.3rem;text-decoration:none}
+.listen:hover{background:var(--bone);color:var(--ink)}
+h2{font-weight:800;font-stretch:60%;font-size:1.9rem;line-height:1.1;margin:2.5rem 0 .6rem}
+.gig strong{display:block;font-weight:700;font-size:1.25rem;line-height:1.35}
+.gig a{display:inline-block;margin-top:.5rem}
+.gig + .gig{margin-top:1.5rem}
+ul{list-style:none}
+main p a,main li a{color:var(--bone);font-weight:600;text-underline-offset:.2em;text-decoration-color:var(--sun);text-decoration-thickness:2px}
+main p a:hover,main li a:hover{color:#fff;text-decoration-color:currentColor}
+a:focus-visible{outline:3px solid var(--bone);outline-offset:4px}
+.contact a{display:inline-block;padding:.2rem 0}
+@media (min-width:900px){
+ body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:100vh}
+ .art{position:sticky;top:0;height:100vh}
+ .art img{height:100%;object-fit:cover;object-position:55% 100%}
+ main{align-self:center;padding:2.5rem clamp(2rem,4vw,4.5rem);width:100%;max-width:46rem;margin:0}
+ h1{margin-top:0}
+}
+</style>
+</head>
+<body>
+<div class="art"><img src="birds.jpg" width="1600" height="1410" alt="Linocut of four magpies taking off from a power line in front of a red sun"></div>
+<main>
+  <h1><span class="top"><span>Tom Hoskins</span> <span class="and">and the</span></span> <span class="big">Murderbirds</span></h1>
+  <p class="blurb">Melbourne band</p>
+  <a class="listen" href="https://soundcloud.com/themurderbirds">Listen on SoundCloud</a>
+
+  <section>
+    <h2>Gigs</h2>
+    <ul id="gigs">
+      <!-- To add a gig, copy from <li> to </li> and change the details.
+           data-date is the day of the gig: it drops off the page the day after. -->
+      <li class="gig" data-date="2027-02-20">
+        <strong>Saturday 20 February 2027, 8:30&#8288;pm</strong>
+        Band launch with Sean Simmons Band<br>
+        Merri Creek Tavern, 111 High Street, Northcote<br>
+        <a href="https://www.trybooking.com/au/event/1698083">Get tickets, $20</a>
+      </li>
+    </ul>
+    <p id="nogigs" hidden>Nothing booked right now. New dates go up on <a href="https://instagram.com/themurderbirds">Instagram</a> first.</p>
+  </section>
+
+  <section class="contact">
+    <h2>Contact</h2>
+    <p><a href="mailto:hello@themurderbirds.com">hello@themurderbirds.com</a><br>
+    <a href="https://instagram.com/themurderbirds">Instagram</a></p>
+  </section>
+</main>
+<script>
+(function(){
+  var today=new Date().toLocaleDateString("en-CA",{timeZone:"Australia/Melbourne"}),left=0;
+  document.querySelectorAll(".gig").forEach(function(g){
+    if(g.dataset.date<today)g.hidden=true;else left++;
+  });
+  document.getElementById("nogigs").hidden=left>0;
+})();
+</script>
+</body>
+</html>
